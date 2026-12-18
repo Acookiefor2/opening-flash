@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Source for img/og.png (the link-preview image). Not linked from the site.
+     To remake it, run from this folder:
+     chrome --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=4000 --screenshot=img/og.png og-source.html -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  html,body{width:1200px;height:630px;overflow:hidden;padding:0;margin:0}
+  body{display:block;background:radial-gradient(900px 520px at 260px -60px,rgba(226,173,74,.16),transparent 70%) no-repeat,var(--bg)}
+  .og{display:grid;grid-template-columns:510px 1fr;gap:64px;align-items:center;height:630px;padding:0 70px 0 66px}
+  .board{width:496px;margin:0 auto}
+  .co{font-size:15px}
+  h1{font-size:104px;line-height:.92;display:block;margin:0 0 24px;letter-spacing:-.02em}
+  h1::before{display:none}
+  .tag{font-size:31px;line-height:1.3;color:var(--text);margin:0 0 34px;max-width:15em}
+  .timer{margin:0;height:10px;width:100%}
+  .timer i{width:22%;background:var(--bad)}
+  .tnum{margin:10px 0 0;font-size:17px}
+  .verdict{display:block;margin-top:26px;font-size:18px;padding:16px 22px}
+  .verdict b{font-size:34px}
+  .foot{margin-top:26px;color:var(--dim);font-size:19px}
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="board" id="b"></div>
+  <div>
+    <h1>Opening <span>Flash</span></h1>
+    <p class="tag">Name the chess opening before the board disappears.</p>
+    <div class="timer"><i></i></div>
+    <div class="tnum"><span>0.7s left</span><span></span></div>
+    <div class="verdict on half">You said “Sicilian”<b>Half a point. Which one?</b></div>
+    <div class="foot">Say it out loud. 3,865 openings, free.</div>
+  </div>
+</div>
+<script>
+// Sicilian Najdorf after 5...a6, last move a7-a6 highlighted
+const FEN="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R", F="abcdefgh", pos={}, b=document.getElementById("b");
+FEN.split("/").forEach((row,r)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{pos[F[c]+(8-r)]=ch;c++;}}});
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const n=F[c]+(8-r), p=pos[n], sq=document.createElement("div");
+  sq.className="sq "+((r+c)%2?"d":"l")+(n==="a7"||n==="a6"?" hl":"");
+  if(r===7){const s=document.createElement("span");s.className="co f";s.textContent=F[c];sq.appendChild(s);}
+  if(c===0){const s=document.createElement("span");s.className="co r";s.textContent=8-r;sq.appendChild(s);}
+  if(p){const s=document.createElement("span");s.className="pc";s.style.backgroundImage=`url(img/pieces/${p===p.toUpperCase()?"w":"b"}${p.toUpperCase()}.svg)`;sq.appendChild(s);}
+  b.appendChild(sq);
+}
+</script>
+</body>
+</html>

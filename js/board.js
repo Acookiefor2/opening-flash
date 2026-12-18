@@ -1,8 +1,8 @@
 /* ---------- chess board (shared by Flash, Study and Rebuild) ---------- */
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
 const FILES = "abcdefgh";
-// piece images: "Chessnut" by Alexis Luengas, Apache 2.0 (see img/pieces/README.txt)
-const pieceImg = p => `url(img/pieces/${p===p.toUpperCase()?"w":"b"}${p.toUpperCase()}.svg)`;
+// piece images: "Chessnut" by Alexis Luengas, Apache 2.0, recoloured (see img/pieces/README.txt)
+const pieceImg = p => `url(img/pieces/${p===p.toUpperCase()?"w":"b"}${p.toUpperCase()}.svg?v=2)`;
 // load all 12 up front so the first flashed position doesn't pop in piece by piece
 if(typeof Image!=="undefined") "KQRBNPkqrbnp".split("").forEach(p=>{ const im=new Image(); im.src=pieceImg(p).slice(4,-1); });
 

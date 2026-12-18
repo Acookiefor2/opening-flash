@@ -12,15 +12,19 @@
 <meta property="og:title" content="Opening Flash: name the chess opening before the board disappears">
 <meta property="og:description" content="Name chess openings against the clock (say them out loud!), study them move by move, and rebuild them from memory. 153 popular openings + 3,865 Lichess lines. Free.">
 <meta property="og:url" content="https://acookiefor2.github.io/opening-flash/">
-<meta property="og:image" content="https://acookiefor2.github.io/opening-flash/img/og.png">
+<meta property="og:image" content="https://acookiefor2.github.io/opening-flash/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A chess position next to the text: Opening Flash, name the chess opening before the board disappears.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Opening Flash">
 <meta name="twitter:description" content="Name the chess opening before the board disappears. Say it out loud. 3,865 openings, free.">
-<meta name="twitter:image" content="https://acookiefor2.github.io/opening-flash/img/og.png">
-<link rel="stylesheet" href="css/style.css">
+<meta name="twitter:image" content="https://acookiefor2.github.io/opening-flash/img/og.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css?v=12">
+<meta name="theme-color" content="#1a1412">
 </head>
 <body>
 <div class="app">
@@ -33,8 +37,8 @@
       <a href="#rebuild">Rebuild</a>
     </nav>
     <div class="toggles">
-      <button class="btn icon" id="btnSound" aria-pressed="false" title="Sound effects">🔇</button>
-      <button class="btn" id="btnStreamer" aria-pressed="false" title="Clean mode for recording: bigger text, no hints, no mic details">📺 Streamer</button>
+      <button class="btn icon" id="btnSound" aria-pressed="false" title="Sound effects off"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.5l4.5 5M17.5 7.5l-4.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="btn" id="btnStreamer" aria-pressed="false" title="Clean mode for recording: bigger text, no hints, no mic details">Streamer mode</button>
     </div>
     <div class="stats" id="stats" style="display:none">
       <div>Score<b id="sScore">0</b></div>
@@ -118,11 +122,11 @@
 
       <div class="row">
         <label class="t">Options</label>
-        <label class="chk"><input type="checkbox" id="optMoves" checked> Show the move list <small>(turn off for hard mode: position only)</small></label>
-        <label class="chk" id="flashOpt"><input type="checkbox" id="optFlash"> Flash mode <small>(board hides after half the time)</small></label>
+        <label class="chk"><input type="checkbox" id="optMoves" checked> Show the move list <small>Turn off to name it from the position alone</small></label>
+        <label class="chk" id="flashOpt"><input type="checkbox" id="optFlash"> Flash mode <small>The board disappears halfway through</small></label>
       </div>
 
-      <button class="go" id="btnStart">Start ▶</button>
+      <button class="go" id="btnStart">Start</button>
     </div>
   </section>
 
@@ -212,10 +216,10 @@
         <div id="sInfo" style="display:none">
           <div class="oname" id="sTitle"></div>
           <div class="dim small" id="sAka"></div>
-          <div class="prompt" style="margin-top:14px">Moves <span class="dim">(click one, or use ← →)</span></div>
+          <div class="prompt" style="margin-top:14px">Moves <span class="dim">(click one or use <kbd>←</kbd><kbd>→</kbd>)</span></div>
           <div class="moves" id="sMoves"></div>
           <div class="btns">
-            <button class="btn primary" id="sToRebuild">Rebuild this from memory →</button>
+            <button class="btn primary" id="sToRebuild">Rebuild from memory</button>
             <button class="btn" id="sNext">Next opening</button>
           </div>
         </div>
@@ -238,7 +242,7 @@
         <div id="tInfo" style="display:none">
           <div class="oname" id="tTitle"></div>
           <div id="tLookBox">
-            <div class="prompt" style="margin-top:14px">Memorize it <span class="dim">(step through with ← →)</span></div>
+            <div class="prompt" style="margin-top:14px">Memorize it <span class="dim">(step through with <kbd>←</kbd><kbd>→</kbd>)</span></div>
             <div class="moves" id="tMoves"></div>
             <div class="btns"><button class="btn primary" id="tReady">Ready <kbd>Enter</kbd></button></div>
           </div>
@@ -259,26 +263,26 @@
   </div>
 </main>
 
-<footer>Made by <a href="https://github.com/Acookiefor2">Acookiefor2</a> · Pieces: <a href="https://github.com/LexLuengas/chessnut-pieces">Chessnut</a> by Alexis Luengas (Apache 2.0) · Lichess set: opening names and lines from the
-  <a href="https://github.com/lichess-org/chess-openings">Lichess chess-openings database</a> (public domain, CC0)</footer>
+<footer>Made by <a href="https://github.com/Acookiefor2">Acookiefor2</a>.<br>Pieces are <a href="https://github.com/LexLuengas/chessnut-pieces">Chessnut</a> by Alexis Luengas (Apache 2.0), recoloured. The Lichess set uses opening names and lines from the
+  <a href="https://github.com/lichess-org/chess-openings">Lichess chess-openings database</a> (public domain, CC0).</footer>
 </div>
 
-<script src="js/openings.js"></script>
-<script src="js/board.js"></script>
-<script src="js/matcher.js"></script>
-<script src="js/chess.min.js"></script>
-<script src="js/rebuild.js"></script>
+<script src="js/openings.js?v=12"></script>
+<script src="js/board.js?v=12"></script>
+<script src="js/matcher.js?v=12"></script>
+<script src="js/chess.min.js?v=12"></script>
+<script src="js/rebuild.js?v=12"></script>
 <script>
   // the two rebuild panels share one template
   document.getElementById("frPanel").innerHTML = rebuildPanelHTML("fr");
   document.getElementById("trPanel").innerHTML = rebuildPanelHTML("tr");
 </script>
-<script src="js/challenge.js"></script>
-<script src="js/flash.js"></script>
-<script src="js/streamer.js"></script>
-<script src="js/voice.js"></script>
-<script src="js/whisper.js"></script>
-<script src="js/training.js"></script>
-<script src="js/app.js"></script>
+<script src="js/challenge.js?v=12"></script>
+<script src="js/flash.js?v=12"></script>
+<script src="js/streamer.js?v=12"></script>
+<script src="js/voice.js?v=12"></script>
+<script src="js/whisper.js?v=12"></script>
+<script src="js/training.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>

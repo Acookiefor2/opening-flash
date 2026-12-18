@@ -1,5 +1,5 @@
 /* ---------- big verdicts, sound effects, streamer (clean) mode ----------
-   Everyone gets the big ✅ / ½ / ❌ on the board and sound (mute in the header).
+   Everyone gets the big ✓ / ½ / ✗ on the board and sound (mute in the header).
    Streamer mode is the clean version for recording: no hints, no mic details, no footer, bigger text.
    Sounds are made in the browser, so there are no audio files. */
 
@@ -30,7 +30,7 @@ const SFX={
 function bigVerdict(boardEl, kind, title, sub=""){
   const wrap=boardEl.parentElement; let el=wrap.querySelector(".bigv");
   if(!el){ el=document.createElement("div"); el.className="bigv"; wrap.appendChild(el); }
-  const icon={good:"✅",half:"½",bad:"❌",perfect:"🏆"}[kind]||"";
+  const icon={good:"✓",half:"½",bad:"✗",perfect:"★"}[kind]||"";
   el.className="bigv "+kind; void el.offsetWidth; el.classList.add("pop");
   el.innerHTML=`<div class="i">${icon}</div><div class="t">${title}</div>${sub?`<div class="s">${sub}</div>`:""}`;
 }
@@ -40,7 +40,7 @@ function applyPrefs(){
   document.body.classList.toggle("streamer",prefs.streamer);
   const sb=$("btnStreamer"), so=$("btnSound");
   sb.setAttribute("aria-pressed",prefs.streamer); sb.classList.toggle("on",prefs.streamer);
-  so.setAttribute("aria-pressed",prefs.sound); so.textContent=prefs.sound?"🔊":"🔇"; so.title=prefs.sound?"Sound effects on":"Sound effects off";
+  so.setAttribute("aria-pressed",prefs.sound); so.innerHTML='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/>'+(prefs.sound?'<path d="M13 7a4.5 4.5 0 0 1 0 6M15.5 4.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>':'<path d="M13 7.5l4.5 5M17.5 7.5l-4.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'); so.title=prefs.sound?"Sound effects on":"Sound effects off";
 }
 $("btnStreamer").onclick=()=>{ prefs.streamer=!prefs.streamer; store.set("streamer",prefs.streamer); applyPrefs(); };
 $("btnSound").onclick=()=>{ prefs.sound=!prefs.sound; store.set("sound",prefs.sound); applyPrefs(); if(prefs.sound) SFX.good(); };

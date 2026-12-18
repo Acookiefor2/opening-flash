@@ -91,13 +91,13 @@ function updateRebuildPanel(id, s, why){
       : `Done in ${s.secs.toFixed(1)}s`;
     msg.className="rb-msg "+(s.perfect?"good":s.gaveUp?"bad":"half");
     msg.innerHTML = s.perfect ? `Perfect! All ${s.n} moves first try.`
-      : `${s.firstTry} of ${s.n} moves first try · ${s.mistakes} wrong · ${s.hints} hint${s.hints===1?"":"s"} · ${s.shown} shown`;
+      : `${s.firstTry} of ${s.n} moves first try, ${s.mistakes} wrong, ${s.hints} hint${s.hints===1?"":"s"}, ${s.shown} shown.`;
     ["hint","show","giveup"].forEach(k=>$(id+"-"+k).disabled=true);
     mv.innerHTML=moveListHTML(s.o.moves);
     return;
   }
   ["hint","show","giveup"].forEach(k=>$(id+"-"+k).disabled=false);
-  st.innerHTML=`Move ${Math.floor(s.ply/2)+1} · <b>${s.turn==="w"?"White":"Black"}</b> to play <span class="dim">(${s.ply} of ${s.n} done)</span>`;
+  st.innerHTML=`<b>${s.turn==="w"?"White":"Black"}</b> to play, move ${Math.floor(s.ply/2)+1} <span class="dim">(${s.ply} of ${s.n} done)</span>`;
   msg.className="rb-msg";
   msg.innerHTML = why==="wrong" ? `<span style="color:var(--bad)">Not that one. Try again.</span>`
     : why==="illegal" ? `<span class="dim">That piece can't move there.</span>`

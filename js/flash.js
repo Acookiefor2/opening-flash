@@ -325,15 +325,15 @@ function showShare(cfg, r){
   let beat="";
   if(cfg.kind==="challenge" && cfg.target!=null){
     const t=fmtScore(cfg.target);
-    beat = r.score>cfg.target ? `🎉 You beat their ${t}/${cfg.len}!` : r.score===cfg.target ? `🤝 Tied with their ${t}/${cfg.len}.` : `😬 They got ${t}/${cfg.len}. So close.`;
+    beat = r.score>cfg.target ? `You beat their ${t}/${cfg.len}.` : r.score===cfg.target ? `You tied their ${t}/${cfg.len}.` : `They got ${t}/${cfg.len}. So close.`;
   }
   box.innerHTML=`${beat?`<div class="beat">${beat}</div>`:""}
     <pre class="sharetext">${esc(text)}</pre>
     <div class="btns">
-      <button class="btn primary" id="shCopy">📋 Copy result</button>
-      ${navigator.share?'<button class="btn" id="shShare">📤 Share</button>':""}
-      <button class="btn" id="shImg">🖼️ Save image</button>
-      <button class="btn" id="shChal">🎯 Challenge a friend</button>
+      <button class="btn primary" id="shCopy">Copy result</button>
+      ${navigator.share?'<button class="btn" id="shShare">Share</button>':""}
+      <button class="btn" id="shImg">Save image</button>
+      <button class="btn" id="shChal">Challenge a friend</button>
     </div><div class="dim small" id="shMsg"></div>`;
   $("shCopy").onclick=()=>copyText(text).then(()=>msg("Copied! Paste it anywhere."),()=>msg("Couldn't copy. Select the text above instead."));
   $("shChal").onclick=()=>copyText(challengeLink(cfg,r.score)).then(()=>msg("Challenge link copied. Send it to a friend: they get the exact same openings."));
@@ -359,16 +359,16 @@ function renderDailyCard(){
   clearInterval(dailyTimer);
   if(res){
     const played = res.marks ? `${res.marks.map(markEmoji).join("")} <b>${fmtScore(res.score)}/${res.marks.length}</b>` : `started but not finished (one try a day)`;
-    el.innerHTML=`<div class="dtitle">📅 Daily #${cfg.number} <span class="dim">· done</span></div>
+    el.innerHTML=`<div class="dtitle">Daily challenge <span class="dim">done for today</span></div>
       <div class="dline">${played}</div>
       <div class="dim small">Next daily in <span id="dCount">${hms(msToMidnight())}</span></div>
       ${res.marks?'<div class="btns"><button class="btn" id="dShare">Share my result</button></div>':""}`;
     if(res.marks) $("dShare").onclick=()=>{ show("results"); showShare(cfg,res); $("rBig").innerHTML=`<div>Daily #${cfg.number}<b>${fmtScore(res.score)} / ${res.marks.length}</b></div>`; $("missed").innerHTML=""; };
     dailyTimer=setInterval(()=>{ const ms=msToMidnight(); if($("dCount")) $("dCount").textContent=hms(ms); if(ms<1000) setTimeout(renderDailyCard,1500); },1000);
   } else {
-    el.innerHTML=`<div class="dtitle">📅 Daily #${cfg.number}</div>
-      <div class="dline">The same 10 openings for everyone today. Name it · 10 s · Popular · one try.</div>
-      <div class="btns"><button class="btn primary" id="dPlay">Play today's daily ▶</button></div>`;
+    el.innerHTML=`<div class="dtitle">Daily challenge</div>
+      <div class="dline">The same ten openings for everyone today, 10 seconds each. You get one try.</div>
+      <div class="btns"><button class="btn primary" id="dPlay">Play today's ten</button></div>`;
     $("dPlay").onclick=()=>startRun(dailyConfig());
   }
 }
@@ -379,11 +379,11 @@ renderDailyCard();
 function showChallenge(cfg){
   pendingChallenge=cfg;
   const b=$("chBanner");
-  const desc=`${cfg.mode==="rebuild"?"Rebuild it":"Name it"} · ${cfg.time} s${cfg.flash?" · flash":""} · ${cfg.set==="lichess"?"Lichess":"Popular"}${cfg.pool==="main"?" (main openings)":""} · ${cfg.len} openings`;
-  b.innerHTML=`<div class="dtitle">🎯 You've been challenged</div>
-    <div class="dline">${esc(desc)}${cfg.target!=null?` · score to beat: <b>${fmtScore(cfg.target)}/${cfg.len}</b>`:""}</div>
+  const desc=`${cfg.mode==="rebuild"?"Rebuild":"Name"} ${cfg.len} ${cfg.set==="lichess"?"Lichess":"popular"}${cfg.pool==="main"?" main":""} openings, ${cfg.time} seconds each${cfg.flash?", flash mode":""}.`;
+  b.innerHTML=`<div class="dtitle">You've been challenged</div>
+    <div class="dline">${esc(desc)}${cfg.target!=null?` Score to beat: <b>${fmtScore(cfg.target)}/${cfg.len}</b>`:""}</div>
     <div class="dim small">Same openings, same order as whoever sent it. Your own settings below don't apply.</div>
-    <div class="btns"><button class="btn primary" id="chPlay">Play the challenge ▶</button><button class="btn" id="chNo">No thanks</button></div>`;
+    <div class="btns"><button class="btn primary" id="chPlay">Play the challenge</button><button class="btn" id="chNo">No thanks</button></div>`;
   b.style.display="";
   $("chPlay").onclick=()=>{ b.style.display="none"; startRun(cfg); };
   $("chNo").onclick=()=>{ b.style.display="none"; pendingChallenge=null; };

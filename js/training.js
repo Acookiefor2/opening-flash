@@ -5,7 +5,7 @@ function OpeningPicker(el, onPick){
   el.innerHTML=`
     <div class="seg small setsw"><button data-set="popular" class="sel">Popular</button><button data-set="lichess">Lichess (3,865)</button></div>
     <input class="search" placeholder="Search openings…" spellcheck="false">
-    <div class="seg small filt"><button data-v="all" class="sel">All</button><button data-v="main">Main only</button><button data-v="random">🎲 Random</button></div>
+    <div class="seg small filt"><button data-v="all" class="sel">All</button><button data-v="main">Main only</button><button data-v="random">Random</button></div>
     <div class="olist"></div>`;
   const search=el.querySelector(".search"), list=el.querySelector(".olist");
   let set=getSet("popular"), filter="all", selected=null, open=new Set(), shown=[];
@@ -72,11 +72,15 @@ function OpeningPicker(el, onPick){
     }};
 }
 
-// step through an opening's moves on a board: ⏮ ◀ ▶ ⏭, arrow keys, or click a move
+// step through an opening's moves on a board: buttons, arrow keys, or click a move
+const STEP_ICON=(()=>{
+  const svg=d=>`<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return {first:svg("M12.5 5l-5 5 5 5M5.5 5v10"), prev:svg("M12 5l-5 5 5 5"), next:svg("M8 5l5 5-5 5"), last:svg("M7.5 5l5 5-5 5M14.5 5v10")};
+})();
 function Stepper(board, movesEl, btnsEl){
   let o=null, k=0;
-  btnsEl.innerHTML=`<button class="btn" data-a="first" title="Start (Home)">⏮</button><button class="btn" data-a="prev" title="Back (←)">◀</button>
-    <button class="btn" data-a="next" title="Forward (→)">▶</button><button class="btn" data-a="last" title="End (End)">⏭</button>`;
+  btnsEl.innerHTML=`<button class="btn" data-a="first" title="Start (Home)" aria-label="First move">${STEP_ICON.first}</button><button class="btn" data-a="prev" title="Back (←)" aria-label="Previous move">${STEP_ICON.prev}</button>
+    <button class="btn" data-a="next" title="Forward (→)" aria-label="Next move">${STEP_ICON.next}</button><button class="btn" data-a="last" title="End (End)" aria-label="Last move">${STEP_ICON.last}</button>`;
   function draw(){
     if(!o) return;
     const p=k>0?o.plies[k-1]:null;
@@ -106,7 +110,7 @@ let studyCur=null;
 const studyPicker=OpeningPicker($("sPicker"),o=>{
   studyCur=o;
   $("sTitle").innerHTML=openingTitle(o);
-  $("sAka").textContent=(o.eco?"ECO "+o.eco+(o.aliases.length?" · ":""):"")+(o.aliases.length?"Also called: "+o.aliases.slice(0,4).map(a=>a.replace(/\b\w/g,c=>c.toUpperCase())).join(", "):"");
+  $("sAka").textContent=(o.eco?"ECO "+o.eco+(o.aliases.length?". ":""):"")+(o.aliases.length?"Also called "+o.aliases.slice(0,4).map(a=>a.replace(/\b\w/g,c=>c.toUpperCase())).join(", "):"");
   studyStep.load(o,true);
   $("sInfo").style.display=""; $("sEmpty").style.display="none";
 });
